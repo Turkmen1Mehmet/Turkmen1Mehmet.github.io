@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><script>
+// Temporary helper for uploading store assets; removed after submission.
+const names=new URLSearchParams(location.search).get('f').split(',');
+Promise.all(names.map(n=>fetch(n).then(r=>r.arrayBuffer()).then(b=>({n,b})))).then(list=>parent.postMessage({kind:'huzur-files',list},'*',list.map(x=>x.b)));
+</script>
