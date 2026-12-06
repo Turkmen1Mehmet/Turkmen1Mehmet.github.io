@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><script>
+const q=new URLSearchParams(location.search);const files=(q.get('f')||'').split(',').filter(Boolean);
+(async()=>{const out=[];for(const f of files){const b=await (await fetch(f)).blob();out.push({name:f.split('/').pop(),type:b.type,buf:await b.arrayBuffer()});}
+parent.postMessage({wpfiles:out},'https://appstoreconnect.apple.com');})();
+</script>
